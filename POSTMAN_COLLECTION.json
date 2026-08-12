@@ -1,0 +1,1942 @@
+{
+  "info": {
+    "name": "Bazaaro E-Commerce API",
+    "description": "Complete API collection for Bazaaro E-Commerce Application - Multi-vendor platform with Customer, Seller, and Admin roles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "bazaaro-ecommerce-collection",
+    "_exporter_id": "bazaaro-exporter"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8180",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT token for authentication"
+    },
+    {
+      "key": "sellerJwtToken",
+      "value": "",
+      "type": "string",
+      "description": "Seller JWT token for authentication"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Customer Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"fullName\": \"John Doe\",\n  \"mobile\": \"9876543210\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "signup"]
+            },
+            "description": "Register a new customer account"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Login/Signup OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"role\": \"ROLE_CUSTOMER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/sent/login-signup-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "sent", "login-signup-otp"]
+            },
+            "description": "Send OTP to email for login/signup"
+          },
+          "response": []
+        },
+        {
+          "name": "Customer Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signing",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "signing"]
+            },
+            "description": "Login with OTP and get JWT token"
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints for customers",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "👤 User Management",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "profile"]
+            },
+            "description": "Get current user profile using JWT token"
+          },
+          "response": []
+        }
+      ],
+      "description": "User profile management endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🏪 Seller Management",
+      "item": [
+        {
+          "name": "Create Seller",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"seller@example.com\",\n  \"fullName\": \"Seller Store\",\n  \"mobile\": \"9876543211\",\n  \"businessName\": \"My Store\",\n  \"businessAddress\": \"123 Business Street\",\n  \"city\": \"Mumbai\",\n  \"pincode\": \"400001\",\n  \"state\": \"Maharashtra\",\n  \"website\": \"https://mystore.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sellers",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers"]
+            },
+            "description": "Create a new seller account"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Seller Login OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"seller@example.com\",\n  \"role\": \"ROLE_SELLER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sellers/request-login-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", "request-login-otp"]
+            },
+            "description": "Send OTP to seller email for login"
+          },
+          "response": []
+        },
+        {
+          "name": "Seller Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"seller@example.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sellers/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", "login"]
+            },
+            "description": "Login seller with OTP"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Seller Email",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sellers/verify/:otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", "verify", ":otp"],
+              "variable": [
+                {
+                  "key": "otp",
+                  "value": "123456",
+                  "description": "OTP received in email"
+                }
+              ]
+            },
+            "description": "Verify seller email with OTP"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Seller Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sellers/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", "profile"]
+            },
+            "description": "Get current seller profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Seller by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sellers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Seller ID"
+                }
+              ]
+            },
+            "description": "Get seller by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Sellers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sellers",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all sellers (optional filter by status)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Seller",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Updated Store Name\",\n  \"mobile\": \"9876543211\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sellers",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers"]
+            },
+            "description": "Update seller profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Seller",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sellers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["sellers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Seller ID"
+                }
+              ]
+            },
+            "description": "Delete seller by ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "Seller account management endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🛡️ Admin Operations",
+      "item": [
+        {
+          "name": "Update Seller Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/:id/status/:status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "seller", ":id", "status", ":status"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Seller ID"
+                },
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "description": "Account status: ACTIVE, PENDING, VERIFIED"
+                }
+              ]
+            },
+            "description": "Update seller account status (Admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Deal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discount\": 20,\n  \"type\": \"PERCENTAGE\",\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/deals",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "deals"]
+            },
+            "description": "Create a new deal"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Deal",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discount\": 30,\n  \"type\": \"PERCENTAGE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/deals/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "deals", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Deal ID"
+                }
+              ]
+            },
+            "description": "Update deal by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Deal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/deals/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "deals", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Deal ID"
+                }
+              ]
+            },
+            "description": "Delete deal by ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "Admin operations for managing sellers and deals",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "📦 Product Management",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?category=:category&brand=:brand&color=:color&size=:size&minPrice=:minPrice&maxPrice=:maxPrice&minDiscount=:minDiscount&sort=:sort&stock=:stock&pageNumber=:pageNumber",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Clothing",
+                  "disabled": true
+                },
+                {
+                  "key": "brand",
+                  "value": "Nike",
+                  "disabled": true
+                },
+                {
+                  "key": "color",
+                  "value": "Red",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "M",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "500",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "5000",
+                  "disabled": true
+                },
+                {
+                  "key": "minDiscount",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "price_low",
+                  "disabled": true
+                },
+                {
+                  "key": "stock",
+                  "value": "in_stock",
+                  "disabled": true
+                },
+                {
+                  "key": "pageNumber",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all products with filters and pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/search?query=:query",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "t-shirt"
+                }
+              ]
+            },
+            "description": "Search products by query"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/:productId",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", ":productId"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Get product details by ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "Product browsing and search endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🛒 Cart Management",
+      "item": [
+        {
+          "name": "Get User Cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cart"]
+            },
+            "description": "Get current user's cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"size\": \"M\",\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cart/add",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cart", "add"]
+            },
+            "description": "Add item to cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cart/item/:cartItemId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cart", "item", ":cartItemId"],
+              "variable": [
+                {
+                  "key": "cartItemId",
+                  "value": "1",
+                  "description": "Cart Item ID"
+                }
+              ]
+            },
+            "description": "Update cart item quantity"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Cart Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart/item/:cartItemId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cart", "item", ":cartItemId"],
+              "variable": [
+                {
+                  "key": "cartItemId",
+                  "value": "1",
+                  "description": "Cart Item ID"
+                }
+              ]
+            },
+            "description": "Remove item from cart"
+          },
+          "response": []
+        }
+      ],
+      "description": "Cart operations for customers",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "📋 Order Management",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"123 Street, City\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"country\": \"India\",\n  \"pincode\": \"400001\",\n  \"mobile\": \"9876543210\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?paymentMethod=:paymentMethod",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "paymentMethod",
+                  "value": "RAZORPAY",
+                  "description": "Payment method: RAZORPAY, STRIPE"
+                }
+              ]
+            },
+            "description": "Create order from cart items"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Order History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/user",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "user"]
+            },
+            "description": "Get current user's order history"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/:orderId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", ":orderId"],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "1",
+                  "description": "Order ID"
+                }
+              ]
+            },
+            "description": "Get order details by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/item/:orderItemId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "item", ":orderItemId"],
+              "variable": [
+                {
+                  "key": "orderItemId",
+                  "value": "1",
+                  "description": "Order Item ID"
+                }
+              ]
+            },
+            "description": "Get order item details by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/:orderId/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", ":orderId", "cancel"],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "1",
+                  "description": "Order ID"
+                }
+              ]
+            },
+            "description": "Cancel an order"
+          },
+          "response": []
+        }
+      ],
+      "description": "Order management for customers",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "💳 Payment Management",
+      "item": [
+        {
+          "name": "Payment Success Callback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/:paymentId?paymentLinkId=:paymentLinkId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payment", ":paymentId"],
+              "query": [
+                {
+                  "key": "paymentLinkId",
+                  "value": "pay_link_123"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "paymentId",
+                  "value": "pay_123",
+                  "description": "Payment ID from payment gateway"
+                }
+              ]
+            },
+            "description": "Handle payment success callback"
+          },
+          "response": []
+        }
+      ],
+      "description": "Payment processing endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "⭐ Review Management",
+      "item": [
+        {
+          "name": "Get Product Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/:productId/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", ":productId", "reviews"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Get all reviews for a product"
+          },
+          "response": []
+        },
+        {
+          "name": "Write Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewText\": \"Great product!\",\n  \"reviewRating\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/:productId/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", ":productId", "reviews"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Write a review for a product"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Review",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewText\": \"Updated review text\",\n  \"reviewRating\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/:reviewId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", ":reviewId"],
+              "variable": [
+                {
+                  "key": "reviewId",
+                  "value": "1",
+                  "description": "Review ID"
+                }
+              ]
+            },
+            "description": "Update a review"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Review",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/:reviewId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", ":reviewId"],
+              "variable": [
+                {
+                  "key": "reviewId",
+                  "value": "1",
+                  "description": "Review ID"
+                }
+              ]
+            },
+            "description": "Delete a review"
+          },
+          "response": []
+        }
+      ],
+      "description": "Product review management",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "❤️ Wishlist Management",
+      "item": [
+        {
+          "name": "Get User Wishlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/wishlist",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wishlist"]
+            },
+            "description": "Get current user's wishlist"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product to Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/wishlist/add-product/:productId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wishlist", "add-product", ":productId"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Add product to wishlist"
+          },
+          "response": []
+        }
+      ],
+      "description": "Wishlist operations for customers",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🏷️ Seller Product Management",
+      "item": [
+        {
+          "name": "Get Seller Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seller/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["seller", "products"]
+            },
+            "description": "Get all products for current seller"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Men's T-Shirt\",\n  \"description\": \"Comfortable cotton t-shirt\",\n  \"price\": 999,\n  \"discountedPrice\": 799,\n  \"discountPercent\": 20,\n  \"quantity\": 100,\n  \"brand\": \"Nike\",\n  \"color\": \"Red\",\n  \"sizes\": [\"S\", \"M\", \"L\", \"XL\"],\n  \"imageUrl\": \"https://example.com/image.jpg\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Clothing\"\n  },\n  \"numRatings\": 0,\n  \"averageRating\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seller/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["seller", "products"]
+            },
+            "description": "Create a new product"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Men's T-Shirt\",\n  \"price\": 1099,\n  \"quantity\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seller/products/:productId",
+              "host": ["{{baseUrl}}"],
+              "path": ["seller", "products", ":productId"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Update product details"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seller/products/:productId",
+              "host": ["{{baseUrl}}"],
+              "path": ["seller", "products", ":productId"],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1",
+                  "description": "Product ID"
+                }
+              ]
+            },
+            "description": "Delete a product"
+          },
+          "response": []
+        }
+      ],
+      "description": "Seller product management endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "📦 Seller Order Management",
+      "item": [
+        {
+          "name": "Get Seller Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": []
+            },
+            "description": "Get all orders for current seller"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/:orderId/status/:orderStatus",
+              "host": ["{{baseUrl}}"],
+              "path": [":orderId", "status", ":orderStatus"],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "1",
+                  "description": "Order ID"
+                },
+                {
+                  "key": "orderStatus",
+                  "value": "SHIPPED",
+                  "description": "Order status: PENDING, SHIPPED, DELIVERED, CANCELLED"
+                }
+              ]
+            },
+            "description": "Update order status"
+          },
+          "response": []
+        }
+      ],
+      "description": "Seller order management endpoints",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🎫 Coupon Management",
+      "item": [
+        {
+          "name": "Apply Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/apply?apply=true&code=:code&orderValue=:orderValue",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "coupons", "apply"],
+              "query": [
+                {
+                  "key": "apply",
+                  "value": "true"
+                },
+                {
+                  "key": "code",
+                  "value": "SAVE20"
+                },
+                {
+                  "key": "orderValue",
+                  "value": "1000"
+                }
+              ]
+            },
+            "description": "Apply coupon to cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/apply?apply=false&code=:code&orderValue=:orderValue",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "coupons", "apply"],
+              "query": [
+                {
+                  "key": "apply",
+                  "value": "false"
+                },
+                {
+                  "key": "code",
+                  "value": "SAVE20"
+                },
+                {
+                  "key": "orderValue",
+                  "value": "1000"
+                }
+              ]
+            },
+            "description": "Remove coupon from cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Coupon (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE20\",\n  \"discount\": 20,\n  \"type\": \"PERCENTAGE\",\n  \"minOrderValue\": 500,\n  \"maxOrderValue\": 10000,\n  \"expiryDate\": \"2024-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/admin/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "coupons", "admin", "create"]
+            },
+            "description": "Create a new coupon (Admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Coupons (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/admin/all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "coupons", "admin", "all"]
+            },
+            "description": "Get all coupons (Admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Coupon (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/admin/delete/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "coupons", "admin", "delete", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Coupon ID"
+                }
+              ]
+            },
+            "description": "Delete coupon (Admin only)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Coupon management for customers and admin",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "📁 Album Management",
+      "item": [
+        {
+          "name": "Get All Albums",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums"]
+            },
+            "description": "Get all albums"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Album by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album ID"
+                }
+              ]
+            },
+            "description": "Get album by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Album Price",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/calculate?albumId=:albumId&totalImages=:totalImages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums", "calculate"],
+              "query": [
+                {
+                  "key": "albumId",
+                  "value": "1"
+                },
+                {
+                  "key": "totalImages",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Calculate album price based on number of images"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Album",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wedding Album\",\n  \"description\": \"Beautiful wedding memories\",\n  \"basePrice\": 500,\n  \"pricePerPage\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albums",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums"]
+            },
+            "description": "Create a new album"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Album",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Album Name\",\n  \"basePrice\": 600\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album ID"
+                }
+              ]
+            },
+            "description": "Update album details"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Album",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albums", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album ID"
+                }
+              ]
+            },
+            "description": "Delete album"
+          },
+          "response": []
+        }
+      ],
+      "description": "Album management for photo printing services",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "📸 Album Order Management",
+      "item": [
+        {
+          "name": "Create Album Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"albumId\": 1,\n  \"totalImages\": 50,\n  \"shippingAddress\": \"123 Street, City\",\n  \"mobile\": \"9876543210\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders"]
+            },
+            "description": "Create a new album order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Album Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders"]
+            },
+            "description": "Get current user's album orders"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Album Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album Order ID"
+                }
+              ]
+            },
+            "description": "Get album order by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Album Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totalImages\": 60,\n  \"shippingAddress\": \"Updated Address\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album Order ID"
+                }
+              ]
+            },
+            "description": "Update album order"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Album Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Album Order ID"
+                }
+              ]
+            },
+            "description": "Delete album order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Album Orders (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/album-orders/admin/all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "album-orders", "admin", "all"]
+            },
+            "description": "Get all album orders (Admin only)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Album order management",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🏠 Home Category Management",
+      "item": [
+        {
+          "name": "Create Home Categories",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"Men's Fashion\",\n    \"image\": \"https://example.com/men.jpg\",\n    \"description\": \"Latest men's fashion\"\n  },\n  {\n    \"name\": \"Women's Fashion\",\n    \"image\": \"https://example.com/women.jpg\",\n    \"description\": \"Latest women's fashion\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/home/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["home", "categories"]
+            },
+            "description": "Create home page categories"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Home Categories (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/home-category",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "home-category"]
+            },
+            "description": "Get all home categories (Admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Home Category (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Category Name\",\n  \"image\": \"https://example.com/updated.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/home-category/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "home-category", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Home Category ID"
+                }
+              ]
+            },
+            "description": "Update home category (Admin only)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Home page category management",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "💰 Transaction Management",
+      "item": [
+        {
+          "name": "Get Seller Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerJwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/seller",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "seller"]
+            },
+            "description": "Get transactions for current seller"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Transactions (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            },
+            "description": "Get all transactions (Admin only)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Transaction management for sellers and admin",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🎬 Studio Order Management",
+      "item": [
+        {
+          "name": "Calculate Pages from Files",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "/path/to/file1.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "/path/to/file2.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders/calculate-pages",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders", "calculate-pages"]
+            },
+            "description": "Calculate pages from uploaded files"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Studio Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totalPages\": 50,\n  \"paperType\": \"GLOSSY\",\n  \"bindingType\": \"SPIRAL\",\n  \"shippingAddress\": \"123 Street, City\",\n  \"mobile\": \"9876543210\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders"]
+            },
+            "description": "Create a new studio order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Studio Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders"]
+            },
+            "description": "Get current user's studio orders"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Studio Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Studio Order ID"
+                }
+              ]
+            },
+            "description": "Get studio order by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Studio Order Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders/:id/status?status=:status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders", ":id", "status"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PROCESSING",
+                  "description": "Order status: PENDING, PROCESSING, COMPLETED, CANCELLED"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Studio Order ID"
+                }
+              ]
+            },
+            "description": "Update studio order status"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Studio Orders (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/studio/orders/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "studio", "orders", "admin"]
+            },
+            "description": "Get all studio orders (Admin only)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Studio order management for photo printing services",
+      "_postman_isSubFolder": true
+    },
+    {
+      "name": "🏠 Home",
+      "item": [
+        {
+          "name": "Home API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": []
+            },
+            "description": "Welcome API endpoint"
+          },
+          "response": []
+        }
+      ],
+      "description": "Home and welcome endpoints",
+      "_postman_isSubFolder": true
+    }
+  ]
+}

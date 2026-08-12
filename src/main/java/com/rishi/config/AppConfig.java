@@ -33,6 +33,9 @@ public class AppConfig {
                        .requestMatchers("/api/**").authenticated()
                        .requestMatchers("/auth/**","/sellers/**").permitAll()
                        .requestMatchers("/api/products/*/reviews").permitAll()
+                       // Studio Shop Public Endpoints
+                       .requestMatchers("/api/studio/orders/calculate-pages").permitAll()
+                       .requestMatchers("/api/albums/**").permitAll()
                        .anyRequest().permitAll()
        ).addFilterBefore(new JwtTokenValidator(), BasicAuthenticationFilter.class)
                .addFilterBefore(openEntityManagerInViewFilter(), JwtTokenValidator.class)

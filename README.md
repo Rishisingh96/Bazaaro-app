@@ -1182,7 +1182,7 @@ stripe.api.key=your_stripe_api_key
 Configure JWT in `JWT_CONSTANT.java`:
 ```java
 public class JWT_CONSTANT {
-    public static final String SECRET_KEY = "your_256_bit_secret_key_minimum_32_characters_long";
+    public static final String SECRET_KEY = System.getenv("JWT_SECRET");
     public static final long JWT_EXPIRATION = 86400000; // 24 hours in milliseconds
 }
 ```

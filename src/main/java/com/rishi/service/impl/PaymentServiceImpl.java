@@ -29,8 +29,8 @@ public class PaymentServiceImpl implements PaymentService {
     private OrderRepository orderRepository;
 
     private String RAZORPAY_KEY_ID = "rzp_test_1DP5mmOlF5G5ag";
-    private String RAZORPAY_KEY_SECRET = "api_test_1DP5mmOlF5G5ag";
-    private String STRIPE_KEY_SECRET = "sk_test_4eC39HqLyjWDarjtT1zdp7dc";
+    private String RAZORPAY_KEY_SECRET = System.getenv("RAZORPAY_KEY_SECRET");
+    private String STRIPE_KEY_SECRET = System.getenv("STRIPE_SECRET_KEY");
 
     @Override
     public PaymentOrder createOrder(User user, Set<Order> orders) {
